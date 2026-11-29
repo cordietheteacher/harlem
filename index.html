@@ -3289,7 +3289,7 @@ function u3start(){
     sk.onclick=()=>{sk.hidden=true;document.body.classList.add('no3d');U3TL.btns.forEach(b=>{b.disabled=false;b.removeAttribute('aria-disabled');b.classList.remove('wait');});
       U3TL.msg.textContent='Ready on the map. 3D loading in the background…';const f=document.getElementById('start');if(f)try{f.focus({preventScroll:true});}catch(e){}};}
   // the data file ships in parts (each under the host's per-file limit); join them into one blob first
-  const N=9,TOTAL=105993469;const got=new Array(N).fill(0);let unityP=0;
+  const N=10,TOTAL=120505197;const got=new Array(N).fill(0);let unityP=0;
   const show=()=>{const dl=Math.min(1,got.reduce((a,b)=>a+b,0)/TOTAL);u3tl(0.85*dl+0.15*unityP,dl<1?'Loading Harlem… downloading':'Loading Harlem… starting up');};
   const grab=i=>fetch('Build/data'+(i+1)+'.br.wasm').then(async r=>{if(!r.ok)throw new Error('HTTP '+r.status);
     if(!r.body||!r.body.getReader)return r.arrayBuffer();const rd=r.body.getReader(),chunks=[];for(;;){const {done,value}=await rd.read();if(done)break;chunks.push(value);got[i]+=value.length;show();}
